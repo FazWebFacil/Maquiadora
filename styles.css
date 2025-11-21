@@ -1,0 +1,860 @@
+/* Variáveis de Cores (Paleta replicada das imagens) */
+:root {
+    --cor-primaria-rosa: #FF69B4; 
+    --cor-secundaria-laranja: #FFA500; 
+    --cor-fundo-claro: #FFF5F7; 
+    --cor-texto-principal: #333333;
+    --cor-texto-secundario: #666666;
+    --cor-fundo-branco: #ffffff;
+    --cor-fundo-escuro: #212121; /* Novo: Fundo do rodapé */
+    --cor-texto-footer: #c4c4c4; /* Novo: Cor do texto no rodapé */
+    --cor-borda: #eeeeee;
+}
+
+/* Reset Básico e Fontes */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif; 
+    color: var(--cor-texto-principal);
+    line-height: 1.6;
+    scroll-behavior: smooth; /* Efeito de Scroll */
+}
+
+a {
+    text-decoration: none;
+    color: var(--cor-texto-principal);
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--cor-primaria-rosa);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.secao-padding {
+    padding: 80px 0;
+}
+
+.secao-fundo-claro {
+    background-color: var(--cor-fundo-claro);
+}
+
+h1 { font-size: 3em; font-weight: 700; }
+h2 { font-size: 2.5em; font-weight: 600; text-align: center; margin-bottom: 20px; }
+h3 { font-size: 1.5em; font-weight: 600; }
+
+.tag-secao {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 50px;
+    background-color: #fce4ec; 
+    color: var(--cor-primaria-rosa);
+    font-size: 0.9em;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-align: center;
+    width: auto;
+}
+
+.subtitulo {
+    text-align: center;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 40px;
+}
+
+/* Botões */
+.btn-primario, .btn-secundario, .btn-enviar-msg, .btn-agendar-consulta {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primario { 
+    background: linear-gradient(to right, #FF7F50, var(--cor-secundaria-laranja));
+    color: var(--cor-fundo-branco);
+    box-shadow: 0 4px 10px rgba(255, 165, 0, 0.3);
+}
+
+.btn-primario:hover {
+    box-shadow: 0 6px 15px rgba(255, 165, 0, 0.5);
+}
+
+.btn-secundario { 
+    background-color: transparent;
+    color: var(--cor-texto-principal);
+    border: 2px solid var(--cor-texto-principal);
+    padding: 10px 30px; 
+}
+
+.btn-secundario:hover {
+    border-color: var(--cor-primaria-rosa);
+    color: var(--cor-primaria-rosa);
+}
+
+.btn-enviar-msg { 
+    background: linear-gradient(to right, #FF7F50, var(--cor-primaria-rosa));
+    color: var(--cor-fundo-branco);
+    width: 100%;
+    padding: 15px 30px;
+}
+
+.btn-agendar-consulta { 
+    background: linear-gradient(to right, #FFD700, var(--cor-secundaria-laranja));
+    color: var(--cor-fundo-branco);
+    margin-top: 15px;
+    box-shadow: none;
+}
+
+/* Ícones coloridos */
+.icone {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2em;
+    color: var(--cor-fundo-branco);
+}
+
+.icone-rosa { color: var(--cor-primaria-rosa); }
+.icone-laranja { color: var(--cor-secundaria-laranja); }
+.icone-rosa-bg { background-color: var(--cor-primaria-rosa); }
+.icone-laranja-bg { background-color: var(--cor-secundaria-laranja); }
+.icone-roxo-bg { background-color: #9370DB; }
+.icone-cinza-bg { background-color: #A9A9A9; }
+
+/* 1. CABEÇALHO (Sticky) */
+header {
+    background-color: var(--cor-fundo-branco);
+    padding: 15px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--cor-primaria-rosa);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links li a {
+    font-weight: 500;
+    padding: 5px 0;
+}
+
+/* Botão Menu Hamburger */
+.menu-toggle {
+    display: none; 
+    font-size: 1.5em;
+    cursor: pointer;
+    color: var(--cor-primaria-rosa);
+    z-index: 1001;
+}
+
+/* Estilo para quando o menu estiver aberto em mobile */
+.nav-links.active {
+    transform: translateX(0) !important;
+}
+
+.btn-mobile-contato {
+    background: linear-gradient(to right, #FF7F50, var(--cor-primaria-rosa));
+    color: var(--cor-fundo-branco);
+    padding: 10px 20px;
+    
+    display: block;
+    width: 100%;
+    border-radius: 5px;
+}
+
+/* 2. SEÇÃO HERO */
+#hero {
+    background-color: var(--cor-fundo-claro); 
+    overflow: hidden;
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-texto {
+    flex: 1;
+    max-width: 50%;
+}
+
+.hero-texto h1 {
+    margin: 15px 0 20px;
+    line-height: 1.1;
+    text-align: left; 
+}
+
+.hero-texto p {
+    margin-bottom: 30px;
+    color: var(--cor-texto-secundario);
+}
+
+.hero-botoes {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.estatisticas {
+    display: flex;
+    gap: 30px;
+    font-size: 1.1em;
+}
+
+.estatisticas strong {
+    font-size: 1.3em;
+    color: var(--cor-primaria-rosa);
+    display: block;
+}
+
+.tag-profissional {
+    padding: 5px 10px;
+    border-radius: 5px;
+    background-color: #FFF5EE; 
+    color: var(--cor-secundaria-laranja);
+    font-weight: 600;
+    width: fit-content;
+}
+
+.hero-imagem {
+    flex: 1;
+    max-width: 50%;
+    position: relative;
+    padding-right: 20px;
+}
+
+.hero-imagem img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* 3. SOBRE MIM */
+.sobre-mim-conteudo {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.sobre-imagem {
+    flex: 1;
+    max-width: 40%;
+}
+
+.sobre-imagem img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.sobre-texto {
+    flex: 1;
+    max-width: 60%;
+}
+
+.sobre-texto h2, .sobre-texto p {
+    text-align: left;
+    margin-left: 0;
+}
+
+.sobre-detalhes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.detalhe-item {
+    padding: 15px;
+    background-color: var(--cor-fundo-branco);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.detalhe-item i {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+/* 4. SERVIÇOS EXCLUSIVOS */
+.servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.card-servico {
+    background-color: var(--cor-fundo-branco);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.card-servico .icone {
+    margin-bottom: 15px;
+}
+
+.card-servico h3 {
+    margin-bottom: 10px;
+    color: var(--cor-primaria-rosa);
+}
+
+.card-servico ul {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.card-servico li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 5px;
+    font-size: 0.95em;
+    color: var(--cor-texto-secundario);
+}
+
+.card-servico li::before {
+    content: "•"; 
+    color: var(--cor-secundaria-laranja);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+    position: absolute;
+    left: 0;
+}
+
+.card-personalizado {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background-color: var(--cor-fundo-branco);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.card-personalizado h3 {
+    color: var(--cor-secundaria-laranja);
+    margin-bottom: 5px;
+}
+
+/* 5. PORTFÓLIO */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.portfolio-grid img {
+    width: 100%;
+    height: 300px; 
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+
+.portfolio-grid img:hover {
+    transform: scale(1.03);
+}
+
+/* 6. DEPOIMENTOS */
+.depoimentos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.card-depoimento {
+    background-color: var(--cor-fundo-branco);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    position: relative;
+}
+
+.aspas {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 4em;
+    color: #f0f0f0;
+    z-index: 1;
+    font-family: serif;
+    line-height: 0.5;
+}
+
+.card-depoimento p {
+    margin: 15px 0 20px;
+    position: relative;
+    z-index: 2;
+    font-style: italic;
+    color: var(--cor-texto-secundario);
+}
+
+.estrelas {
+    color: var(--cor-secundaria-laranja);
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+.cliente-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--cor-fundo-branco);
+    font-size: 1.1em;
+}
+
+.avatar-laranja { background-color: var(--cor-secundaria-laranja); }
+
+
+/* 7. CONTATO/AGENDAMENTO */
+.contato-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.contato-info h2, .contato-info p {
+    text-align: left;
+}
+
+.detalhes-contato {
+    margin-top: 30px;
+}
+
+.contato-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--cor-borda);
+    transition: background-color 0.3s;
+    color: var(--cor-texto-principal);
+}
+
+.contato-item:hover {
+    background-color: #f7f7f7;
+    border-radius: 5px;
+}
+
+.contato-item strong {
+    color: var(--cor-primaria-rosa);
+    display: block;
+}
+
+.contato-formulario {
+    background-color: var(--cor-fundo-branco);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.contato-formulario h3 {
+    text-align: center;
+    color: var(--cor-primaria-rosa);
+    margin-bottom: 25px;
+}
+
+.contato-formulario input,
+.contato-formulario select,
+.contato-formulario textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1em;
+}
+
+.contato-formulario textarea {
+    resize: vertical;
+}
+
+/* RODAPÉ (NOVO DESIGN) */
+footer {
+    background-color: var(--cor-fundo-escuro);
+    padding: 50px 0 0; 
+    color: var(--cor-texto-footer);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr; /* Colunas: Info, Serviços, Contato */
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #333;
+}
+
+.logo-footer {
+    color: var(--cor-secundaria-laranja);
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+.footer-col p {
+    font-size: 0.9em;
+    margin-bottom: 20px;
+}
+
+.footer-col h3 {
+    color: var(--cor-fundo-branco);
+    margin-bottom: 20px;
+    font-size: 1.2em;
+}
+
+.footer-servicos ul, .footer-contato ul {
+    list-style: none;
+}
+
+.footer-servicos li a {
+    color: var(--cor-texto-footer);
+    display: block;
+    margin-bottom: 8px;
+    transition: color 0.3s;
+}
+
+.footer-servicos li a:hover {
+    color: var(--cor-primaria-rosa);
+}
+
+.footer-contato li {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    font-size: 0.95em;
+}
+
+.footer-contato li i {
+    margin-right: 10px;
+    color: var(--cor-secundaria-laranja);
+}
+
+.icone-laranja-sm {
+    font-size: 1em;
+    width: auto;
+    height: auto;
+}
+
+.footer-social a {
+    color: var(--cor-fundo-escuro);
+    background-color: var(--cor-texto-footer);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 10px;
+    font-size: 1.1em;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.footer-social a:hover {
+    background-color: var(--cor-primaria-rosa);
+    color: var(--cor-fundo-branco);
+}
+
+.footer-bottom {
+    padding: 20px 0;
+    font-size: 0.8em;
+}
+
+.footer-bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-bottom .fa-heart {
+    color: var(--cor-primaria-rosa);
+}
+
+/* ========================================= */
+/* RESPONSIVIDADE                */
+/* ========================================= */
+
+/* Tablet (max-width: 992px) */
+@media (max-width: 992px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    /* 1. Cabeçalho/Navegação (Menu Hamburger) */
+    header .container {
+        justify-content: space-between; 
+    }
+    
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 65px; 
+        right: 0;
+        width: 70%;
+        height: 100%;
+        background-color: var(--cor-fundo-claro);
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        padding: 30px;
+    }
+
+    .nav-links li {
+        margin: 15px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .nav-links li a {
+        display: block;
+        padding: 10px 0;
+        font-size: 1.1em;
+        font-weight: 600;
+        color: var(--cor-texto-principal);
+    }
+    
+    .menu-toggle {
+        display: block; 
+    }
+
+    /* 2. Hero */
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-texto, .hero-imagem {
+        max-width: 100%;
+        text-align: center;
+    }
+    .hero-texto h1 {
+        text-align: center;
+        font-size: 2.5em;
+    }
+    .hero-botoes {
+        justify-content: center;
+    }
+
+    /* 3. Sobre Mim */
+    .sobre-mim-conteudo {
+        flex-direction: column;
+    }
+
+    .sobre-imagem, .sobre-texto {
+        max-width: 100%;
+        text-align: center;
+    }
+    .sobre-texto h2, .sobre-texto p {
+        text-align: center;
+    }
+
+    /* 4. Serviços */
+    .servicos-grid {
+        grid-template-columns: 1fr; 
+    }
+    .card-personalizado {
+        flex-direction: column;
+        text-align: center;
+    }
+    .card-personalizado .icone {
+        margin-bottom: 10px;
+    }
+
+    /* 5. Portfólio */
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+
+    /* 6. Depoimentos */
+    .depoimentos-grid {
+        grid-template-columns: 1fr; 
+    }
+
+    /* 7. Contato */
+    .contato-grid {
+        grid-template-columns: 1fr; 
+    }
+    .contato-info h2, .contato-info p {
+        text-align: center;
+    }
+
+    /* Rodapé */
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    .footer-col {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .footer-col ul {
+        width: fit-content;
+        margin: 0 auto;
+        text-align: left;
+    }
+    .footer-info {
+        border-bottom: 1px solid #333;
+        padding-bottom: 20px;
+    }
+    .footer-social {
+        justify-content: center;
+        display: flex;
+    }
+}
+
+/* ÍCONE WHATSAPP FLUTUANTE */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 40px;
+    background-color: #25D366; /* Cor oficial do WhatsApp */
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.2);
+    z-index: 1000; /* Garante que ele fique acima de outros elementos */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+}
+
+/* Ajuste do ícone flutuante no Mobile (para não conflitar com o rodapé) */
+@media (max-width: 600px) {
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 25px;
+    }
+}
+/* Mobile (max-width: 600px) */
+@media (max-width: 600px) {
+    h1 { font-size: 2em; }
+    h2 { font-size: 1.8em; }
+    .secao-padding { padding: 60px 0; }
+
+    /* 2. Hero */
+    .hero-botoes {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .estatisticas {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* 3. Sobre Mim */
+    .sobre-detalhes {
+        grid-template-columns: 1fr; 
+    }
+
+    /* 5. Portfólio */
+    .portfolio-grid {
+        grid-template-columns: 1fr; 
+    }
+    
+    /* Rodapé */
+    .footer-bottom-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+}
+
+/* ========================================= */
+/* ANIMAÇÃO DE SCROLL (REVEAL ON SCROLL)     */
+/* ========================================= */
+
+.hidden {
+    opacity: 0;
+    transform: translateY(20px); /* Começa um pouco abaixo */
+    filter: blur(5px);
+    transition: all 0.5s ease-out; /* Duração da animação */
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+/* ATRASOS (Delay) - para escalonar a entrada dos elementos */
+.show:nth-child(1) {
+    transition-delay: 0s;
+}
+
+.show:nth-child(2) {
+    transition-delay: 0.1s;
+}
+
+.show:nth-child(3) {
+    transition-delay: 0.2s;
+}
+
+.show:nth-child(4) {
+    transition-delay: 0.3s;
+}
